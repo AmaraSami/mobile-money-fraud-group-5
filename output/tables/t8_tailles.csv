@@ -1,0 +1,4 @@
+format,taille_mo
+CSV,470.67144680023193
+Parquet (snappy),265.0072202682495
+Parquet partitionné par type,292.6172924041748

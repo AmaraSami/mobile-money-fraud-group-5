@@ -1,0 +1,10 @@
+indicateur,valeur
+taux de fraude global (%),0.12908204481801522
+accuracy d'un modèle qui prédit toujours 'normal' (%),99.87091795518198
+rappel de ce modèle (%),0.0
+ratio normales / fraudes,773.7010836478753
+échantillon aléatoire 1 % (seed 1) : fraudes / lignes,73 / 63374
+échantillon aléatoire 1 % (seed 2) : fraudes / lignes,83 / 63468
+échantillon aléatoire 1 % (seed 3) : fraudes / lignes,92 / 63371
+"échantillon stratifié (1 % normales, 100 % fraudes) : fraudes / lignes",8213 / 71514
+montant moyen global vs fraudes,"179,862 vs 1,467,967"

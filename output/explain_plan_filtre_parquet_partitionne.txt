@@ -1,0 +1,42 @@
+== Physical Plan ==
+AdaptiveSparkPlan (6)
++- HashAggregate (5)
+   +- Exchange (4)
+      +- HashAggregate (3)
+         +- Project (2)
+            +- Scan parquet  (1)
+
+
+(1) Scan parquet 
+Output [1]: [type#45894]
+Batched: true
+Location: InMemoryFileIndex [file:/D:/claude/mobile-money-fraud-group-05/data/paysim_by_type/type=CASH_IN/74f09ffd7a0945f99f936a20f945633a-0.parquet, ... 4 entries]
+PartitionFilters: [isnotnull(type#45894), (type#45894 = TRANSFER)]
+ReadSchema: struct<>
+
+(2) Project
+Output: []
+Input [1]: [type#45894]
+
+(3) HashAggregate
+Input: []
+Keys: []
+Functions [1]: [partial_count(1)]
+Aggregate Attributes [1]: [count#46017L]
+Results [1]: [count#46018L]
+
+(4) Exchange
+Input [1]: [count#46018L]
+Arguments: SinglePartition, ENSURE_REQUIREMENTS, [plan_id=10242]
+
+(5) HashAggregate
+Input [1]: [count#46018L]
+Keys: []
+Functions [1]: [count(1)]
+Aggregate Attributes [1]: [count(1)#45907L]
+Results [1]: [count(1)#45907L AS count(1)#45919L]
+
+(6) AdaptiveSparkPlan
+Output [1]: [count(1)#45919L]
+Arguments: isFinalPlan=false
+

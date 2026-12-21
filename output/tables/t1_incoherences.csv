@@ -1,0 +1,10 @@
+controle,nb_lignes,pct
+amount_negatif,0,0.0
+amount_zero,16,0.00025146873457789404
+solde_negatif,0,0.0
+incoherence_solde_emetteur,5077691,79.80503314672258
+incoherence_solde_destinataire,4188647,65.83211004271826
+emetteur_solde_0_avant_apres,2088969,32.83189943765304
+dest_solde_0_avant_apres,2317276,36.420153961732744
+montant_superieur_solde_emetteur,4079080,64.11006786512475
+dest_marchand_M,2151495,33.81460781879163

@@ -1,0 +1,12 @@
+# Données brutes et dérivées : jamais dans Git
+data/
+*.parquet
+*.csv.zip
+# Environnement et fichiers temporaires
+.venv/
+tmp/
+__pycache__/
+.ipynb_checkpoints/
+spark-warehouse/
+metastore_db/
+derby.log

@@ -1,0 +1,5 @@
+analyse,valeur
+TRANSFER frauduleux,4097
+dont destinataire réapparaissant comme émetteur d'un CASH_OUT ultérieur,1
+CASH_OUT frauduleux ayant un TRANSFER frauduleux de même step et même montant,4075
+CASH_OUT frauduleux au total,4116

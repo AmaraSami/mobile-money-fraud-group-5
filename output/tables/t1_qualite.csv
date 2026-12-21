@@ -1,0 +1,11 @@
+controle,valeur
+lignes_avant,6362620.0
+lignes_apres,6362620.0
+doublons,0.0
+lignes_supprimees,0.0
+fraudes,8213.0
+taux_fraude_pct,0.12908204481801522
+step_min,1.0
+step_max,743.0
+n_steps,743.0
+taille_csv_mo,470.67144680023193

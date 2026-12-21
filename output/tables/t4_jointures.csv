@@ -1,0 +1,5 @@
+jointure,type,lignes_entree,lignes_sortie,non_appariees
+tx ⟕ agrégats destinataire (nameDest),left,6362620,6362620,0
+tx ⟕ agrégats émetteur (nameOrig),left,6362620,6362620,0
+tx ⟕ référentiel des types (broadcast),left (broadcast),6362620,6362620,0
+émetteurs ⋈ destinataires (même identifiant),inner,6353307,1769,6351538

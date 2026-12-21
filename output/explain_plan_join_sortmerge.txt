@@ -1,0 +1,172 @@
+== Physical Plan ==
+AdaptiveSparkPlan (26)
++- HashAggregate (25)
+   +- Exchange (24)
+      +- HashAggregate (23)
+         +- Project (22)
+            +- SortMergeJoin Inner (21)
+               :- Sort (17)
+               :  +- Exchange (16)
+               :     +- Filter (15)
+               :        +- InMemoryTableScan (1)
+               :              +- InMemoryRelation (2)
+               :                    +- AdaptiveSparkPlan (14)
+                                       +- == Final Plan ==
+                                          * HashAggregate (9)
+                                          +- ShuffleQueryStage (8), Statistics(sizeInBytes=824.8 MiB, rowCount=6.36E+6)
+                                             +- Exchange (7)
+                                                +- * HashAggregate (6)
+                                                   +- * Filter (5)
+                                                      +- * ColumnarToRow (4)
+                                                         +- Scan parquet  (3)
+                                       +- == Initial Plan ==
+                                          HashAggregate (13)
+                                          +- Exchange (12)
+                                             +- HashAggregate (11)
+                                                +- Filter (10)
+                                                   +- Scan parquet  (3)
+               +- Sort (20)
+                  +- Exchange (19)
+                     +- LocalTableScan (18)
+
+
+(1) InMemoryTableScan
+Output [2]: [type#32167, isFraud#32175L]
+Arguments: [type#32167, isFraud#32175L], [isnotnull(type#32167)]
+
+(2) InMemoryRelation
+Arguments: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L, day#32200, hour#32213, destKind#32227, errorBalanceOrig#32242, errorBalanceDest#32258, origEmptied#32275, amountEqOldOrg#32293, destZeroBoth#32312], CachedRDDBuilder(org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer@55f74e1b,StorageLevel(disk, memory, deserialized, 1 replicas),AdaptiveSparkPlan isFinalPlan=true
++- == Final Plan ==
+   *(2) HashAggregate(keys=[oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172], functions=[], output=[step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L, day#32200, hour#32213, destKind#32227, errorBalanceOrig#32242, errorBalanceDest#32258, origEmptied#32275, amountEqOldOrg#32293, destZeroBoth#32312])
+   +- ShuffleQueryStage 0
+      +- Exchange hashpartitioning(oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172, 16), ENSURE_REQUIREMENTS, [plan_id=7860]
+         +- *(1) HashAggregate(keys=[knownfloatingpointnormalized(normalizenanandzero(oldbalanceDest#32173)) AS oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, knownfloatingpointnormalized(normalizenanandzero(newbalanceDest#32174)) AS newbalanceDest#32174, isFlaggedFraud#32176L, knownfloatingpointnormalized(normalizenanandzero(amount#32168)) AS amount#32168, knownfloatingpointnormalized(normalizenanandzero(oldbalanceOrg#32170)) AS oldbalanceOrg#32170, knownfloatingpointnormalized(normalizenanandzero(newbalanceOrig#32171)) AS newbalanceOrig#32171, type#32167, nameDest#32172], functions=[], output=[oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172])
+            +- *(1) Filter ((isnotnull(amount#32168) AND atleastnnonnulls(6, step#32166L, type#32167, amount#32168, nameOrig#32169, nameDest#32172, isFraud#32175L)) AND (amount#32168 >= 0.0))
+               +- *(1) ColumnarToRow
+                  +- FileScan parquet [step#32166L,type#32167,amount#32168,nameOrig#32169,oldbalanceOrg#32170,newbalanceOrig#32171,nameDest#32172,oldbalanceDest#32173,newbalanceDest#32174,isFraud#32175L,isFlaggedFraud#32176L] Batched: true, DataFilters: [isnotnull(amount#32168), atleastnnonnulls(6, step#32166L, type#32167, amount#32168, nameOrig#321..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/D:/claude/mobile-money-fraud-group-05/data/paysim.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(amount), GreaterThanOrEqual(amount,0.0)], ReadSchema: struct<step:bigint,type:string,amount:double,nameOrig:string,oldbalanceOrg:double,newbalanceOrig:...
++- == Initial Plan ==
+   HashAggregate(keys=[oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172], functions=[], output=[step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L, day#32200, hour#32213, destKind#32227, errorBalanceOrig#32242, errorBalanceDest#32258, origEmptied#32275, amountEqOldOrg#32293, destZeroBoth#32312])
+   +- Exchange hashpartitioning(oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172, 16), ENSURE_REQUIREMENTS, [plan_id=7821]
+      +- HashAggregate(keys=[knownfloatingpointnormalized(normalizenanandzero(oldbalanceDest#32173)) AS oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, knownfloatingpointnormalized(normalizenanandzero(newbalanceDest#32174)) AS newbalanceDest#32174, isFlaggedFraud#32176L, knownfloatingpointnormalized(normalizenanandzero(amount#32168)) AS amount#32168, knownfloatingpointnormalized(normalizenanandzero(oldbalanceOrg#32170)) AS oldbalanceOrg#32170, knownfloatingpointnormalized(normalizenanandzero(newbalanceOrig#32171)) AS newbalanceOrig#32171, type#32167, nameDest#32172], functions=[], output=[oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172])
+         +- Filter ((isnotnull(amount#32168) AND atleastnnonnulls(6, step#32166L, type#32167, amount#32168, nameOrig#32169, nameDest#32172, isFraud#32175L)) AND (amount#32168 >= 0.0))
+            +- FileScan parquet [step#32166L,type#32167,amount#32168,nameOrig#32169,oldbalanceOrg#32170,newbalanceOrig#32171,nameDest#32172,oldbalanceDest#32173,newbalanceDest#32174,isFraud#32175L,isFlaggedFraud#32176L] Batched: true, DataFilters: [isnotnull(amount#32168), atleastnnonnulls(6, step#32166L, type#32167, amount#32168, nameOrig#321..., Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:/D:/claude/mobile-money-fraud-group-05/data/paysim.parquet], PartitionFilters: [], PushedFilters: [IsNotNull(amount), GreaterThanOrEqual(amount,0.0)], ReadSchema: struct<step:bigint,type:string,amount:double,nameOrig:string,oldbalanceOrg:double,newbalanceOrig:...
+,None)
+
+(3) Scan parquet 
+Output [11]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L]
+Batched: true
+Location: InMemoryFileIndex [file:/D:/claude/mobile-money-fraud-group-05/data/paysim.parquet]
+PushedFilters: [IsNotNull(amount), GreaterThanOrEqual(amount,0.0)]
+ReadSchema: struct<step:bigint,type:string,amount:double,nameOrig:string,oldbalanceOrg:double,newbalanceOrig:double,nameDest:string,oldbalanceDest:double,newbalanceDest:double,isFraud:bigint,isFlaggedFraud:bigint>
+
+(4) ColumnarToRow [codegen id : 1]
+Input [11]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L]
+
+(5) Filter [codegen id : 1]
+Input [11]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L]
+Condition : ((isnotnull(amount#32168) AND atleastnnonnulls(6, step#32166L, type#32167, amount#32168, nameOrig#32169, nameDest#32172, isFraud#32175L)) AND (amount#32168 >= 0.0))
+
+(6) HashAggregate [codegen id : 1]
+Input [11]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L]
+Keys [11]: [knownfloatingpointnormalized(normalizenanandzero(oldbalanceDest#32173)) AS oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, knownfloatingpointnormalized(normalizenanandzero(newbalanceDest#32174)) AS newbalanceDest#32174, isFlaggedFraud#32176L, knownfloatingpointnormalized(normalizenanandzero(amount#32168)) AS amount#32168, knownfloatingpointnormalized(normalizenanandzero(oldbalanceOrg#32170)) AS oldbalanceOrg#32170, knownfloatingpointnormalized(normalizenanandzero(newbalanceOrig#32171)) AS newbalanceOrig#32171, type#32167, nameDest#32172]
+Functions: []
+Aggregate Attributes: []
+Results [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+
+(7) Exchange
+Input [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+Arguments: hashpartitioning(oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172, 16), ENSURE_REQUIREMENTS, [plan_id=7860]
+
+(8) ShuffleQueryStage
+Output [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+Arguments: 0
+
+(9) HashAggregate [codegen id : 2]
+Input [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+Keys [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+Functions: []
+Aggregate Attributes: []
+Results [19]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L, (cast((cast((step#32166L - 1) as double) / 24.0) as int) + 1) AS day#32200, cast(((step#32166L - 1) % 24) as int) AS hour#32213, substring(nameDest#32172, 1, 1) AS destKind#32227, ((newbalanceOrig#32171 + amount#32168) - oldbalanceOrg#32170) AS errorBalanceOrig#32242, ((oldbalanceDest#32173 + amount#32168) - newbalanceDest#32174) AS errorBalanceDest#32258, cast(((oldbalanceOrg#32170 > 0.0) AND (newbalanceOrig#32171 = 0.0)) as int) AS origEmptied#32275, cast(((amount#32168 > 0.0) AND (abs((amount#32168 - oldbalanceOrg#32170)) <= 0.01)) as int) AS amountEqOldOrg#32293, cast(((oldbalanceDest#32173 = 0.0) AND (newbalanceDest#32174 = 0.0)) as int) AS destZeroBoth#32312]
+
+(10) Filter
+Input [11]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L]
+Condition : ((isnotnull(amount#32168) AND atleastnnonnulls(6, step#32166L, type#32167, amount#32168, nameOrig#32169, nameDest#32172, isFraud#32175L)) AND (amount#32168 >= 0.0))
+
+(11) HashAggregate
+Input [11]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L]
+Keys [11]: [knownfloatingpointnormalized(normalizenanandzero(oldbalanceDest#32173)) AS oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, knownfloatingpointnormalized(normalizenanandzero(newbalanceDest#32174)) AS newbalanceDest#32174, isFlaggedFraud#32176L, knownfloatingpointnormalized(normalizenanandzero(amount#32168)) AS amount#32168, knownfloatingpointnormalized(normalizenanandzero(oldbalanceOrg#32170)) AS oldbalanceOrg#32170, knownfloatingpointnormalized(normalizenanandzero(newbalanceOrig#32171)) AS newbalanceOrig#32171, type#32167, nameDest#32172]
+Functions: []
+Aggregate Attributes: []
+Results [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+
+(12) Exchange
+Input [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+Arguments: hashpartitioning(oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172, 16), ENSURE_REQUIREMENTS, [plan_id=7821]
+
+(13) HashAggregate
+Input [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+Keys [11]: [oldbalanceDest#32173, isFraud#32175L, nameOrig#32169, step#32166L, newbalanceDest#32174, isFlaggedFraud#32176L, amount#32168, oldbalanceOrg#32170, newbalanceOrig#32171, type#32167, nameDest#32172]
+Functions: []
+Aggregate Attributes: []
+Results [19]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L, (cast((cast((step#32166L - 1) as double) / 24.0) as int) + 1) AS day#32200, cast(((step#32166L - 1) % 24) as int) AS hour#32213, substring(nameDest#32172, 1, 1) AS destKind#32227, ((newbalanceOrig#32171 + amount#32168) - oldbalanceOrg#32170) AS errorBalanceOrig#32242, ((oldbalanceDest#32173 + amount#32168) - newbalanceDest#32174) AS errorBalanceDest#32258, cast(((oldbalanceOrg#32170 > 0.0) AND (newbalanceOrig#32171 = 0.0)) as int) AS origEmptied#32275, cast(((amount#32168 > 0.0) AND (abs((amount#32168 - oldbalanceOrg#32170)) <= 0.01)) as int) AS amountEqOldOrg#32293, cast(((oldbalanceDest#32173 = 0.0) AND (newbalanceDest#32174 = 0.0)) as int) AS destZeroBoth#32312]
+
+(14) AdaptiveSparkPlan
+Output [19]: [step#32166L, type#32167, amount#32168, nameOrig#32169, oldbalanceOrg#32170, newbalanceOrig#32171, nameDest#32172, oldbalanceDest#32173, newbalanceDest#32174, isFraud#32175L, isFlaggedFraud#32176L, day#32200, hour#32213, destKind#32227, errorBalanceOrig#32242, errorBalanceDest#32258, origEmptied#32275, amountEqOldOrg#32293, destZeroBoth#32312]
+Arguments: isFinalPlan=true
+
+(15) Filter
+Input [2]: [type#32167, isFraud#32175L]
+Condition : isnotnull(type#32167)
+
+(16) Exchange
+Input [2]: [type#32167, isFraud#32175L]
+Arguments: hashpartitioning(type#32167, 16), ENSURE_REQUIREMENTS, [plan_id=10302]
+
+(17) Sort
+Input [2]: [type#32167, isFraud#32175L]
+Arguments: [type#32167 ASC NULLS FIRST], false, 0
+
+(18) LocalTableScan
+Output [2]: [type#42678, sens#42680]
+Arguments: [type#42678, sens#42680]
+
+(19) Exchange
+Input [2]: [type#42678, sens#42680]
+Arguments: hashpartitioning(type#42678, 16), ENSURE_REQUIREMENTS, [plan_id=10303]
+
+(20) Sort
+Input [2]: [type#42678, sens#42680]
+Arguments: [type#42678 ASC NULLS FIRST], false, 0
+
+(21) SortMergeJoin
+Left keys [1]: [type#32167]
+Right keys [1]: [type#42678]
+Join type: Inner
+Join condition: None
+
+(22) Project
+Output [2]: [isFraud#32175L, sens#42680]
+Input [4]: [type#32167, isFraud#32175L, type#42678, sens#42680]
+
+(23) HashAggregate
+Input [2]: [isFraud#32175L, sens#42680]
+Keys [1]: [sens#42680]
+Functions [1]: [partial_sum(isFraud#32175L)]
+Aggregate Attributes [1]: [sum#46591L]
+Results [2]: [sens#42680, sum#46592L]
+
+(24) Exchange
+Input [2]: [sens#42680, sum#46592L]
+Arguments: hashpartitioning(sens#42680, 16), ENSURE_REQUIREMENTS, [plan_id=10310]
+
+(25) HashAggregate
+Input [2]: [sens#42680, sum#46592L]
+Keys [1]: [sens#42680]
+Functions [1]: [sum(isFraud#32175L)]
+Aggregate Attributes [1]: [sum(isFraud#32175L)#46009L]
+Results [2]: [sens#42680, sum(isFraud#32175L)#46009L AS sum(isFraud)#46010L]
+
+(26) AdaptiveSparkPlan
+Output [2]: [sens#42680, sum(isFraud)#46010L]
+Arguments: isFinalPlan=false
+
