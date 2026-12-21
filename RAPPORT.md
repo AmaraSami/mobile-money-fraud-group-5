@@ -6,11 +6,11 @@
 
 | Membre | Rôle | Identifiant étudiant | GitHub |
 |---|---|---|---|
-| Amara Sami Anis | Chef de projet (responsable du groupe) | [ID à fournir] | https://github.com/AmaraSami |
-| Meziane Akram | Membre | [ID à fournir] | https://github.com/akrammeziane |
-| Rezouali Raouf | Membre | [ID à fournir] | https://github.com/RezoualiRaouf |
-| Hamani Mohammed Dhiaeddine | Membre | [ID à fournir] | https://github.com/DHiaa03 |
-| Adjal Ziad | Membre | [ID à fournir] | [GitHub à ajouter] |
+| Amara Sami Anis | Chef de projet (responsable du groupe) | 222233183211 | https://github.com/AmaraSami |
+| Meziane Akram | Membre | 192033027242 | https://github.com/akrammeziane |
+| Rezouali Raouf | Membre | 222233146816 | https://github.com/RezoualiRaouf |
+| Hamani Mohammed Dhiaeddine | Membre | 212133023664 | https://github.com/DHiaa03 |
+| Adjal Ziad | Membre | 212133030679 | https://github.com/ZiadAdal |
 
 Notebook : `notebooks/Mobile_Money_Fraud_Group05.ipynb` — Date : 19 décembre 2026. Tous les chiffres de ce rapport proviennent de l'exécution complète du notebook (de haut en bas) ; chaque tableau est aussi enregistré en CSV dans `output/tables/`.
 
