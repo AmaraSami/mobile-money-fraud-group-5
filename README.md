@@ -61,7 +61,7 @@ Ces associations sont propres au simulateur et ne se généralisent pas à la fr
 | Valeurs impossibles | 0 montant négatif, 0 solde négatif ; 16 montants nuls (tous des CASH_OUT frauduleux) |
 | Soldes incohérents | émetteur : 5 077 691 lignes (79,8 %) ; destinataire : 4 188 647 (65,8 %) ; montant > solde émetteur : 4 079 080 (64,1 %) |
 
-Schéma explicite (`StructType`, sans `inferSchema`). Les incohérences de soldes concernent la majorité des lignes et leur profil diffère fortement entre fraudes et normales : elles sont **conservées** et transformées en indicateurs (`errorBalanceOrig`, `origEmptied`, `destZeroBoth`…), pas supprimées. Données préparées écrites en Parquet. Classes : 6 354 407 normales pour 8 213 fraudes (774 pour 1).
+Schéma explicite (`StructType`, sans `inferSchema`). Les incohérences de soldes concernent la majorité des lignes et leur profil diffère fortement entre fraudes et normales : elles sont **conservées** et transformées en indicateurs (`errorBalanceOrig`, `origEmptied`, `destZeroBoth`…), pas supprimées. Le CSV brut est aussi converti en Parquet (avec pyarrow, Task 8) ; le nettoyage est refait par Spark à la lecture. Classes : 6 354 407 normales pour 8 213 fraudes (774 pour 1).
 
 ### Task 2 — Filtrage et exploration
 | Filtre | n | Fraudes | Taux de fraude | Part des fraudes |
@@ -139,7 +139,7 @@ Les agrégations sont calculées par Spark ; seuls les résultats agrégés sont
 
 ## Task 8 — Expérimentation des performances
 
-Opération mesurée : agrégation par type (`count`, `sum(amount)`, `sum(isFraud)`) suivie d'un `collect()` sur les 6 362 620 lignes, 3 exécutions par configuration, résultats identiques vérifiés. Machine : AMD Ryzen 3 4300GE (4 cœurs / 8 threads), 15,4 Go de RAM, Windows 11, Java 17, Python 3.12, Spark 3.5.10 en mode local, `spark.driver.memory = 6g`, `spark.sql.shuffle.partitions = 16`, AQE activé.
+Opération mesurée : agrégation par type (`count`, `sum(amount)`, `sum(isFraud)`) suivie d'un `collect()` sur les 6 362 620 lignes, 3 exécutions par configuration. Machine : AMD Ryzen 3 4300GE (4 cœurs / 8 threads), 15,4 Go de RAM, Windows 11, Java 17, Python 3.12, Spark 3.5.10 en mode local, `spark.driver.memory = 6g`, `spark.sql.shuffle.partitions = 16`, AQE activé.
 
 | Configuration | Run 1 (s) | Run 2 (s) | Run 3 (s) | Moyenne (s) | Écart-type (s) |
 |---|---:|---:|---:|---:|---:|
