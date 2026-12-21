@@ -20,11 +20,11 @@ Tous les chiffres ci-dessous proviennent de l'exécution complète du notebook ;
 
 | Membre | Nom | Tâches |
 |---|---|---|
-| A | Meziane Akram | 1–3 : chargement, qualité, filtrage, agrégations |
-| B | Amara Sami Anis | 4–5 : jointures et Spark SQL |
-| C | Rezouali Raouf | 6–7 : visualisations et fonctions Window |
-| D | Hamani Mohammed Dhiaeddine | 8 : performances |
-| E | Adjal Ziad | 9 : analyse spécialisée (Fraud Behaviour Analysis) |
+| A | Meziane Akram | 1–3 : chargement, qualité, filtrage, agrégations. |
+| B | Amara Sami Anis | 4–5 : jointures et Spark SQL. |
+| C | Rezouali Raouf | 6–7 : visualisations et fonctions Window. |
+| D | Hamani Mohammed Dhiaeddine | 8 : performances. |
+| E | Adjal Ziad | 9 : analyse spécialisée (Fraud Behaviour Analysis). |
 
 Chaque section du notebook indique son auteur. Les notes personnelles de chaque membre sont dans `docs/`.
 
