@@ -242,7 +242,7 @@ FROM tx GROUP BY 1, 2 HAVING COUNT(*) >= 1000 ORDER BY type, tranche
 
 Pour CASH_OUT, le taux reste entre 0,10 % et 0,20 % jusqu'à 1 000 000 puis atteint 81,6 % au-delà : la quasi-totalité des CASH_OUT de plus d'un million sont frauduleux. Pour TRANSFER au contraire, le taux le plus élevé est dans la tranche < 10 000 (2,15 %) et il retombe à 1,06 % au-delà de 1 000 000, car les gros transferts normaux sont nombreux.
 
-**Q3 — la règle système `isFlaggedFraud` face à l'étiquette** (précision = VP / signalées ; rappel = VP / fraudes) :
+**Q3 — la règle système isFlaggedFraud face à l'étiquette** (précision = VP / signalées ; rappel = VP / fraudes) :
 
 ```sql
 SELECT SUM(CASE WHEN isFlaggedFraud = 1 AND isFraud = 1 THEN 1 ELSE 0 END) AS VP,
@@ -304,7 +304,7 @@ seule partition n'est pas coûteux). Les séquences utilisent une fenêtre parti
 triée par `step` puis `amount` pour un ordre déterministe en cas d'égalité ; les comptes marchands sont exclus (aucune fraude).
 Côté émetteur, la fenêtre serait vide de sens : 99,85 % des émetteurs n'ont qu'une transaction.
 
-**Fenêtre vs `groupBy`.** Un `groupBy` regroupe les lignes et ne renvoie qu'**une ligne par groupe** (le détail disparaît). Une fonction de fenêtre calcule une valeur **pour chaque ligne** à partir des lignes voisines de sa partition (`partitionBy`, `orderBy`, cadre `rowsBetween`) et **conserve toutes les lignes** : c'est ce qui permet de classer, de comparer à l'événement précédent ou de cumuler sans perdre le détail.
+**Fenêtre vs groupBy.** Un `groupBy` regroupe les lignes et ne renvoie qu'**une ligne par groupe** (le détail disparaît). Une fonction de fenêtre calcule une valeur **pour chaque ligne** à partir des lignes voisines de sa partition (`partitionBy`, `orderBy`, cadre `rowsBetween`) et **conserve toutes les lignes** : c'est ce qui permet de classer, de comparer à l'événement précédent ou de cumuler sans perdre le détail.
 
 **Intérêt.** Ces analyses montrent que la fraude arrive sur des comptes « neufs » ou peu actifs et en rupture avec leur
 historique de montants, et que son rythme est indépendant de l'activité normale.
